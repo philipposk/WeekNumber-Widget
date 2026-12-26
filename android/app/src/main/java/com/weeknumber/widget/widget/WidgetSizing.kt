@@ -77,7 +77,10 @@ object WidgetSizing {
         val labelSp = if (showLabel) {
             val proportional = numberSp * LABEL_RATIO_OF_NUMBER
             val byHeight = availableHeightForLabel * HEIGHT_SAFETY
-            minOf(proportional, byHeight).coerceIn(MIN_LABEL_SP, minOf(numberSp * 0.5f, MAX_LABEL_SP))
+            // Tiny launcher bounds can leave less than 12sp for the label.
+            // Keep the label smaller than the number even in that case.
+            val maxLabelSp = minOf(numberSp * 0.5f, MAX_LABEL_SP)
+            minOf(proportional, byHeight).coerceIn(minOf(MIN_LABEL_SP, maxLabelSp), maxLabelSp)
         } else 0f
 
         return Fonts(pickLayout(size), text, numberSp, labelSp)
