@@ -73,4 +73,18 @@ class WidgetSizingTest {
         val f = WidgetSizing.compute(s, 5, showLabel = false)
         assertEquals("5", f.numberText)
     }
+    @Test
+    fun `compact stacked number safely reduces label minimum`() {
+        val f = WidgetSizing.compute(WidgetSizing.Size(60, 80), 52, showLabel = true)
+        assertEquals("5\n2", f.numberText)
+        assertTrue(f.labelSp > 0f)
+        assertTrue(f.labelSp <= f.numberSp / 2f)
+    }
+
+    @Test
+    fun `very short one digit widget keeps a visible subordinate label`() {
+        val f = WidgetSizing.compute(WidgetSizing.Size(85, 30), 3, showLabel = true)
+        assertEquals("3", f.numberText)
+        assertEquals(8f, f.labelSp, 0.001f)
+    }
 }
